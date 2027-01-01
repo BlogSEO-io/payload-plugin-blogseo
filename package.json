@@ -1,0 +1,60 @@
+{
+  "name": "payload-plugin-blogseo",
+  "version": "1.0.0",
+  "description": "Connect Payload to BlogSEO: publish AI-written SEO articles straight into your collections, with every field mapped, and build backlinks to your site.",
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "payload-plugin",
+    "plugin",
+    "blogseo",
+    "seo",
+    "blog",
+    "content",
+    "backlinks",
+    "ai"
+  ],
+  "homepage": "https://www.blogseo.io/integrations/payload",
+  "bugs": {
+    "url": "https://github.com/BlogSEO-io/payload-plugin-blogseo/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlogSEO-io/payload-plugin-blogseo.git"
+  },
+  "license": "MIT",
+  "author": "Vincent JOSSE <support@blogseo.io>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:version": "node scripts/check-version.mjs",
+    "prepublishOnly": "npm run check:version && npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.9",
+    "payload": "3.97.0",
+    "prettier": "^3.4.2",
+    "typescript": "5.7.3"
+  },
+  "peerDependencies": {
+    "payload": "^3.62.0 || ^4.0.0-beta.0"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
